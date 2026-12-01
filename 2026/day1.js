@@ -63,9 +63,13 @@ function proccessData (DATA) {
             }
         }
     }
+
+    let getAnswer = input => input.reduce((acc, el) => acc * Number(el[0]), 1)
     
-    const ANSWER = elCountSorted.slice(-3, elCountSorted.length).reduce((acc, el) => acc * Number(el[0]), 1)
-    console.log(ANSWER);
+    const ANSWER_PT1 = getAnswer(elCountSorted.slice(-3, elCountSorted.length))
+    const ANSWER_PT2 = getAnswer(elCountSorted.slice(0, 3));
+
+    console.log(`ANSWER_PT1 = ${ANSWER_PT1}, ANSWER_PT2 = ${ANSWER_PT2}`);
 }
 
 await fetchInput();
